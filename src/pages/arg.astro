@@ -1,0 +1,80 @@
+---
+/** ARG 菜单落点页 */
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="网页解密" description="森的网页解密栏目">
+  <div class="page container-x">
+    <header class="page-head reveal is-visible">
+      <p class="section-kicker">ARG · 网页解密</p>
+      <h1 class="page-title">网页解密</h1>
+    </header>
+
+    <div class="arg-empty glass glass-edge reveal is-visible">
+      <i class="ri-lock-line arg-empty-lock" aria-hidden="true"></i>
+      <h2 class="arg-empty-title">还没放东西</h2>
+    </div>
+
+    <a class="arg-back" href="/">
+      <i class="ri-arrow-left-line" aria-hidden="true"></i>
+      回首页
+    </a>
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-top: 3.2rem;
+    padding-bottom: 4rem;
+  }
+
+  .page-head {
+    margin-bottom: 2.2rem;
+    max-width: 64ch;
+  }
+
+  .page-title {
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    margin-bottom: 0.7rem;
+  }
+
+  .arg-empty {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 2rem 2.1rem 2.2rem;
+    border-radius: 22px;
+    max-width: 62ch;
+  }
+
+  .arg-empty-lock {
+    font-size: 1.3rem;
+    color: var(--color-cyan);
+    opacity: 0.75;
+  }
+
+  .arg-empty-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    color: #fff;
+  }
+
+  .arg-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1.8rem;
+    font-size: 0.84rem;
+    color: var(--color-fog);
+    transition: color 0.25s ease;
+  }
+
+  .arg-back:hover {
+    color: var(--color-cyan);
+  }
+
+  :global(:root[data-theme='light']) .arg-empty-title {
+    color: #10131d;
+  }
+</style>

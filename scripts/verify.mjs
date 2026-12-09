@@ -67,6 +67,7 @@ const required = [
   'src/pages/tags/[tag].astro',
   'src/pages/about.astro',
   'src/pages/friends.astro',
+  'src/pages/arg.astro',
   'src/pages/404.astro',
   'src/pages/rss.xml.ts',
   '.github/workflows/deploy.yml',

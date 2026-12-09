@@ -1,18 +1,25 @@
 ---
-/** ARG 菜单落点页 */
+/** ARG 栏目落地页 —— 正文关卡等你准备好后再接 */
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="网页解密" description="森的网页解密栏目">
+<BaseLayout title="解密" description="森的网页解密栏目 · ARG 筹备中">
   <div class="page container-x">
     <header class="page-head reveal is-visible">
       <p class="section-kicker">ARG · 网页解密</p>
-      <h1 class="page-title">网页解密</h1>
+      <h1 class="page-title">解密</h1>
+      <p class="page-desc">藏在网站里的线索与谜题。栏目还在筹备，内容好了会放在这里。</p>
     </header>
 
     <div class="arg-empty glass glass-edge reveal is-visible">
-      <i class="ri-lock-line arg-empty-lock" aria-hidden="true"></i>
-      <h2 class="arg-empty-title">还没放东西</h2>
+      <div class="arg-empty-top">
+        <i class="ri-lock-line arg-empty-lock" aria-hidden="true"></i>
+        <span class="arg-badge">筹备中</span>
+      </div>
+      <h2 class="arg-empty-title">第一关还没开封</h2>
+      <p class="arg-empty-desc">
+        关卡、线索和入口都还在准备。等内容接上之后，这里会变成正式的解密入口，而不是空白页。
+      </p>
     </div>
 
     <a class="arg-back" href="/">
@@ -38,26 +45,59 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     margin-bottom: 0.7rem;
   }
 
+  .page-desc {
+    margin: 0;
+    color: var(--color-fog);
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+
   .arg-empty {
     display: flex;
     flex-direction: column;
-    gap: 0.9rem;
-    padding: 2rem 2.1rem 2.2rem;
+    gap: 0.75rem;
+    padding: 1.7rem 1.85rem 1.9rem;
     border-radius: 22px;
     max-width: 62ch;
   }
 
+  .arg-empty-top {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
   .arg-empty-lock {
-    font-size: 1.3rem;
+    font-size: 1.2rem;
     color: var(--color-cyan);
-    opacity: 0.75;
+    opacity: 0.8;
+  }
+
+  .arg-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    color: var(--color-cyan);
+    border: 1px solid color-mix(in oklab, var(--color-cyan) 35%, transparent);
+    background: color-mix(in oklab, var(--color-cyan) 10%, transparent);
   }
 
   .arg-empty-title {
     margin: 0;
     font-family: var(--font-display);
-    font-size: 1.35rem;
+    font-size: 1.28rem;
     color: #fff;
+  }
+
+  .arg-empty-desc {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.8;
+    color: var(--color-fog);
   }
 
   .arg-back {

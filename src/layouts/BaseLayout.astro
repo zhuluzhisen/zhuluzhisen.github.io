@@ -28,7 +28,7 @@ const fullTitle = title.includes('森') ? title : `${title} · 森`;
 ---
 
 <!doctype html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -54,17 +54,20 @@ const fullTitle = title.includes('森') ? title : `${title} · 森`;
 
     <link rel="alternate" type="application/rss+xml" title="森 · RSS" href="/rss.xml" />
 
-    <!-- 主题预置，避免闪白 -->
+    <!-- 主题预置：默认日光；View Transitions 换页后也要重新套用 -->
     <script is:inline>
       (function () {
-        try {
-          var saved = localStorage.getItem('fang-theme');
-          // 默认暗色极光主题，用户手动切换后以偏好为准
-          var theme = saved === 'light' ? 'light' : 'dark';
-          document.documentElement.setAttribute('data-theme', theme);
-        } catch (e) {
-          document.documentElement.setAttribute('data-theme', 'dark');
+        function applyTheme() {
+          try {
+            var saved = localStorage.getItem('fang-theme');
+            var theme = saved === 'dark' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+          } catch (e) {
+            document.documentElement.setAttribute('data-theme', 'light');
+          }
         }
+        applyTheme();
+        document.addEventListener('astro:after-swap', applyTheme);
       })();
     </script>
 
